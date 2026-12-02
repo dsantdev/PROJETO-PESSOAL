@@ -1,0 +1,15 @@
+body {
+    background-color: #FAF0DF;
+    color: #1F3724;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.header {
+    background-color: #FAF0DF;
+}
+.header_title {
+    color: #1F3724;
+    font-size: 40px;
+}
+.header_subtitle {
+    color: #344D3B;
+}
