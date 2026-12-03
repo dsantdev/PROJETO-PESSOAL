@@ -40,3 +40,64 @@ body {
 .transactions-section {
     margin-top: 30px;
 }
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 1px solid #D8CDBB;
+}
+
+.income-value {
+    color: #344D3B;
+    font-weight: bold;
+}
+
+.expense-value {
+    color: #AA060B;
+    font-weight: bold;
+}
+.form-section {
+    background-color: #F5F1E9;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+.transaction-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.form-group label {
+    font-weight: bold;
+    color: #1F3724;
+}
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #D8CDBB;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #FFFFFF;
+}
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #344D3B;
+}
+.add-button {
+    background-color: #1F3724;
+    color: #FAF0DF;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+.add-button:hover {
+    background-color: #344D3B;
+}

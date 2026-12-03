@@ -33,17 +33,72 @@
 
     </section>
 
+    <section class="form-section">
+
+    <h2>Nova movimentação</h2>
+
+    <form id="transaction-form" class="transaction-form">
+
+        <div class="form-group">
+            <label for="description">Descrição</label>
+
+            <input
+                type="text"
+                id="description"
+                name="description"
+                placeholder="Ex.: Mercado"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Valor (R$)</label>
+
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="type">Tipo de movimentação</label>
+
+            <select id="type" name="type" required>
+
+                <option value="" disabled selected>
+                    Selecione uma opção
+                </option>
+
+                <option value="income">Receita</option>
+                <option value="expense">Despesa</option>
+
+            </select>
+        </div>
+
+        <button type="submit" class="add-button">
+            Adicionar movimentação
+        </button>
+
+    </form>
+
+</section>
+
     <section class="transactions-section">
         <h2>Últimas movimentações</h2>
 
         <div class="transaction">
-            <span>Salário</span>
-            <span>+ R$ 3.000,00</span>
+            <span class="transaction-name">Salário</span>
+            <span class="income-value">+ R$ 3.000,00</span>
         </div>
 
         <div class="transaction">
-            <span>Mercado</span>
-            <span>- R$ 350,00</span>
+            <span class="transaction-name">Mercado</span>
+            <span class="expense-value">- R$ 350,00</span>
         </div>
 
     </section>
