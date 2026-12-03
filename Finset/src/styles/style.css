@@ -5,6 +5,7 @@ body {
 }
 .header {
     background-color: #FAF0DF;
+    padding-left: 40px;
 }
 .header_title {
     color: #1F3724;
@@ -12,4 +13,30 @@ body {
 }
 .header_subtitle {
     color: #344D3B;
+}
+.summary-section {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+.dashboard {
+    padding: 30px;
+}
+
+.balance-section {
+    background-color: #1F3724;
+    color: #FAF0DF;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.summary-card {
+    background-color: #E5EEE3;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.transactions-section {
+    margin-top: 30px;
 }
