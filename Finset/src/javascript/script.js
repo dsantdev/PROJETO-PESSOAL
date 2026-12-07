@@ -4,6 +4,45 @@ const amountInput = document.getElementById("amount");
 const typeInput = document.getElementById("type");
 const transactionsList = document.getElementById("transactions-list");
 
+const balanceValue = document.getElementById("balance-value");
+const incomeTotal = document.getElementById("income-total");
+const expenseTotal = document.getElementById("expense-total");
+
+let transactions = [];
+
+function updateSummary() {
+
+    let income = 0;
+    let expense = 0;
+
+    transactions.forEach(function(transaction) {
+
+        if (transaction.type === "income") {
+            income += transaction.amount;
+        } else {
+            expense += transaction.amount;
+        }
+    });
+
+    const balance = income - expense;
+
+    incomeTotal.textContent = income.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+expenseTotal.textContent = expense.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+balanceValue.textContent = balance.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+}
+
 // Função para adicionar movimentações
 
 function addTransaction(event) {
@@ -13,6 +52,15 @@ function addTransaction(event) {
     const description = descriptionInput.value.trim();
     const amount = Number(amountInput.value);
     const type = typeInput.value;
+
+    const newTransaction = {
+        id: Date.now(),
+        description: description,
+        amount: amount,
+        type: type
+    };
+
+    transactions.push(newTransaction);
 
     const transactionItem = document.createElement("div");
     transactionItem.classList.add("transaction");
@@ -48,6 +96,10 @@ function addTransaction(event) {
     transactionItem.appendChild(transactionValue);
 
     transactionsList.appendChild(transactionItem);
+
+    // Atualiza a dashboard
+
+    updateSummary();
 
     // Limpa o formulário
 
