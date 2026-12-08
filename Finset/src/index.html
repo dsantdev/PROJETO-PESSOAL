@@ -41,6 +41,15 @@
 
         </section>
 
+        <!-- Gráfico de despesas por categoria -->
+         <section class="chart-section">
+            <h2>Despesas por categoria</h2>
+
+            <div class="chart-container">
+                <canvas id="expenses-chart"></canvas>
+            </div>
+        </section>
+
         <!-- Formulário para cadastrar movimentações -->
 
         <section class="form-section">
@@ -63,7 +72,6 @@
 
                 <div class="form-group">
                     <label for="type">Tipo de movimentação</label>
-
                     <select id="type" name="type" required>
 
                         <option value="" disabled selected>
@@ -74,6 +82,22 @@
                         <option value="expense">Despesa</option>
 
                     </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Categoria (para despesas)</label>
+                    <select id="category" name="category">
+                        <option value="">Não se aplica</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="saude">Saúde</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="educacao">Educação</option>
+                        <option value="moradia">Moradia</option>
+                        <option value="compras">Compras</option>
+                        <option value="outros">Outros</option>
+                    </select>
+
                 </div>
 
                 <button type="submit" class="add-button">
@@ -98,6 +122,7 @@
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="javascript/script.js" defer></script>
 
 </body>

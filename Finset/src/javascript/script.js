@@ -2,6 +2,8 @@ const transactionForm = document.getElementById("transaction-form");
 const descriptionInput = document.getElementById("description");
 const amountInput = document.getElementById("amount");
 const typeInput = document.getElementById("type");
+const categoryInput = document.getElementById("category");
+const categoryGroup = categoryInput.parentElement;
 const transactionsList = document.getElementById("transactions-list");
 
 const balanceValue = document.getElementById("balance-value");
@@ -11,6 +13,18 @@ const expenseTotal = document.getElementById("expense-total");
 const formfeedback = document.getElementById("form-feedback");
 
 let transactions = [];
+
+// Controlar exibição da categoria
+function toggleCategoryField() {
+    if (typeInput.value === "expense") {
+        categoryGroup.style.display = "flex";
+    } else {
+        categoryGroup.style.display = "none";
+        categoryInput.value = "";
+    }
+}
+
+typeInput.addEventListener("change", toggleCategoryField);
 
 // Salvar movimentações no navegador
 function saveTransactions() {
@@ -62,6 +76,23 @@ function updateSummary() {
 
 }
 
+// Traduzir o valor da categoria para exibição
+
+function getCategoryName(category) {
+    const categories = {
+        alimentacao: "Alimentação",
+        transporte: "Transporte",
+        saude: "Saúde",
+        lazer: "Lazer",
+        educacao: "Educação",
+        moradia: "Moradia",
+        compras: "Compras",
+        outros: "Outros"
+    };
+
+    return categories[category] || "Sem categoria";
+}
+
 // Função para exibir as movimentações
 
 function renderTransactions() {
@@ -79,6 +110,13 @@ function renderTransactions() {
         const transactionName = document.createElement("span");
         transactionName.classList.add("transaction-name");
         transactionName.textContent = transaction.description;
+
+        const transactionCategory = document.createElement("span");
+        transactionCategory.classList.add("transaction-category");
+        
+        if (transaction.type === "expense") {
+            transactionCategory.textContent = "Categoria: " + getCategoryName(transaction.category);
+        }
 
         const transactionValue = document.createElement("span");
 
@@ -100,6 +138,11 @@ function renderTransactions() {
         }
 
         transactionInfo.appendChild(transactionName);
+        
+        if (transaction.type === "expense") {
+            transactionInfo.appendChild(transactionCategory);
+        }
+        
         transactionInfo.appendChild(transactionValue);
 
         const transactionActions = document.createElement("div");
@@ -255,6 +298,7 @@ function addTransaction(event) {
     const description = descriptionInput.value.trim();
     const amount = Number(amountInput.value);
     const type = typeInput.value;
+    const category = categoryInput.value;
 
     //Validar descrição
     if (description === "") {
@@ -274,6 +318,12 @@ function addTransaction(event) {
         return;
     }
 
+    //Validar categoria das despesas
+    if (type === "expense" && category === "") {
+        formfeedback.textContent = "Selecione uma categoria para a despesa"
+        return;
+    }
+
     //Criar nova movimentação
 
     const newTransaction = {
@@ -281,7 +331,8 @@ function addTransaction(event) {
         id: Date.now(),
         description: description,
         amount: amount,
-        type: type
+        type: type,
+        category: category
     };
 
     transactions.push(newTransaction);
@@ -300,4 +351,4 @@ function addTransaction(event) {
 transactionForm.addEventListener("submit", addTransaction);
 
 loadTransactions();
-
+toggleCategoryField();
