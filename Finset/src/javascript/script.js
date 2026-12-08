@@ -10,6 +10,23 @@ const expenseTotal = document.getElementById("expense-total");
 
 let transactions = [];
 
+// Salvar movimentações no navegador
+function saveTransactions() {
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+}
+
+// Carregar movimentações salvas
+function loadTransactions() {
+    const savedTransactions = localStorage.getItem("transactions");
+
+    if (savedTransactions) {
+        transactions = JSON.parse(savedTransactions);
+    }
+
+    renderTransactions();
+    updateSummary();
+}
+
 function updateSummary() {
 
     let income = 0;
@@ -127,6 +144,8 @@ function deleteTransaction(id) {
             return transaction.id !== id;
         });
 
+        saveTransactions();
+
         renderTransactions();
 
         updateSummary();
@@ -180,6 +199,8 @@ function editTransaction(id) {
     transaction.description = updatedDescription;
     transaction.amount = updatedAmount;
 
+    saveTransactions();
+
     renderTransactions();
 
     updateSummary();
@@ -206,6 +227,8 @@ function addTransaction(event) {
 
     transactions.push(newTransaction);
 
+    saveTransactions();
+
     renderTransactions();
 
     updateSummary();
@@ -218,7 +241,5 @@ function addTransaction(event) {
 
 transactionForm.addEventListener("submit", addTransaction);
 
-//Iniciando os valores do dashboard
-
-updateSummary();
+loadTransactions();
 
