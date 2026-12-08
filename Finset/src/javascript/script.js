@@ -8,6 +8,8 @@ const balanceValue = document.getElementById("balance-value");
 const incomeTotal = document.getElementById("income-total");
 const expenseTotal = document.getElementById("expense-total");
 
+const formfeedback = document.getElementById("form-feedback");
+
 let transactions = [];
 
 // Salvar movimentações no navegador
@@ -108,7 +110,7 @@ function renderTransactions() {
         editButton.classList.add("edit-button");
 
         editButton.addEventListener("click", function() {
-            editTransaction(transaction.id);
+            editTransaction(transaction.id, transactionItem);
         });
 
         const deleteButton = document.createElement("button");
@@ -157,7 +159,7 @@ function deleteTransaction(id) {
 
 // Função para editar movimentações
 
-function editTransaction(id) {
+function editTransaction(id, transactionItem) {
 
     const transaction = transactions.find(function(item) {
         return item.id === id;
@@ -167,45 +169,82 @@ function editTransaction(id) {
         return;
     }
 
-    const newDescription = prompt(
-        "Digite a nova descrição:",
-        transaction.description
-    );
-
-    if (newDescription === null) {
+    // Evitar abrir mais de um formulário
+    if (transactionItem.querySelector(".edit-form")) {
         return;
     }
 
-    const newAmount = prompt(
-        "Digite o novo valor:",
-        transaction.amount
-    );
+    // Criar formulário
+    const editForm = document.createElement("form");
+    editForm.classList.add("edit-form");
 
-    if (newAmount === null) {
-        return;
-    }
+    // Campo de descrição
+    const descriptionField = document.createElement("input");
+    descriptionField.type = "text";
+    descriptionField.value = transaction.description;
+    descriptionField.required = true;
+    descriptionField.placeholder = "Descrição";
 
-    const updatedDescription = newDescription.trim();
-    const updatedAmount = Number(newAmount.replace(",", "."));
+    // Campo de valor
+    const amountField = document.createElement("input");
+    amountField.type = "number";
+    amountField.value = transaction.amount;
+    amountField.min = "0.01";
+    amountField.step = "0.01";
+    amountField.required = true;
+    amountField.placeholder = "Valor";
 
-    if (updatedDescription === "" || !Number.isFinite(updatedAmount) || updatedAmount <= 0) {
+    // Botão salvar
+    const saveButton = document.createElement("button");
+    saveButton.type = "submit";
+    saveButton.textContent = "Salvar";
 
-        alert("Informe uma descrição e um valor válido.");
+    // Botão cancelar
+    const cancelButton = document.createElement("button");
+    cancelButton.type = "button";
+    cancelButton.textContent = "Cancelar";
 
-        return;
+    // Montar formulário
+    editForm.appendChild(descriptionField);
+    editForm.appendChild(amountField);
+    editForm.appendChild(saveButton);
+    editForm.appendChild(cancelButton);
 
-    }
+    transactionItem.appendChild(editForm);
 
-    transaction.description = updatedDescription;
-    transaction.amount = updatedAmount;
+    // Salvar alterações
+    editForm.addEventListener("submit", function(event) {
 
-    saveTransactions();
+        event.preventDefault();
 
-    renderTransactions();
+        const updatedDescription = descriptionField.value.trim();
+        const updatedAmount = Number(amountField.value);
 
-    updateSummary();
+        if (
+            updatedDescription === "" ||
+            !Number.isFinite(updatedAmount) ||
+            updatedAmount <= 0
+        ) {
+            alert("Informe uma descrição e um valor válido.");
+            return;
+        }
+
+        transaction.description = updatedDescription;
+        transaction.amount = updatedAmount;
+
+        saveTransactions();
+        renderTransactions();
+        updateSummary();
+
+    });
+
+    // Cancelar edição
+    cancelButton.addEventListener("click", function() {
+        renderTransactions();
+    });
 
 }
+
 
 // Função para adicionar movimentações
 
@@ -216,6 +255,26 @@ function addTransaction(event) {
     const description = descriptionInput.value.trim();
     const amount = Number(amountInput.value);
     const type = typeInput.value;
+
+    //Validar descrição
+    if (description === "") {
+        formfeedback.textContent = "Informe uma descrição";
+        return;
+    }
+
+    //Validar valor
+    if (!Number.isFinite(amount) || amount <=0) {
+        formfeedback.textContent = "Informe um valor maior que zero";
+        return;
+    }
+
+    //Validar tipo
+    if (type !== "income" && type !== "expense") {
+        formfeedback.textContent = "Selecione um tipo de movimentação válido";
+        return;
+    }
+
+    //Criar nova movimentação
 
     const newTransaction = {
 
@@ -228,13 +287,12 @@ function addTransaction(event) {
     transactions.push(newTransaction);
 
     saveTransactions();
-
     renderTransactions();
-
     updateSummary();
 
     transactionForm.reset();
 
+    formfeedback.textContent = "Movimentação cadastrada com sucesso!";
 }
 
 //Evento do formulário

@@ -1,12 +1,20 @@
+/* Geral */
+* {
+    box-sizing: border-box;
+}
 body {
+    margin: 0;
+    line-height: 1.5;
     background-color: #FAF0DF;
     color: #1F3724;
     font-family: Arial, Helvetica, sans-serif;
 }
 .header {
     background-color: #FAF0DF;
-    padding-left: 40px;
+    padding: 20px;
+    text-align: center;
 }
+
 .header_title {
     color: #1F3724;
     font-size: 40px;
@@ -21,6 +29,8 @@ body {
 }
 .dashboard {
     padding: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .balance-section {
@@ -28,6 +38,15 @@ body {
     color: #FAF0DF;
     padding: 25px;
     border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(31, 55, 36, 0.12);
+    margin-bottom:20px;
+}
+
+.balance-section p {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 10px 0 0;
 }
 
 .summary-card {
@@ -35,10 +54,21 @@ body {
     padding: 20px;
     border-radius: 12px;
     flex: 1;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(31, 55, 36, 0.08);
+}
+
+.summary-card p {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 0;
 }
 
 .transactions-section {
     margin-top: 30px;
+    background-color: #F5F1E9;
+    padding: 25px;
+    border-radius: 12px;
 }
 
 .transaction {
@@ -48,6 +78,7 @@ body {
     gap: 15px;
     padding: 15px;
     border-bottom: 1px solid #D8CDBB;
+    flex-wrap: wrap;
 }
 
 .transaction-info {
@@ -68,6 +99,8 @@ body {
     border-radius: 5px;
     cursor: pointer;
     font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
 }
 
 .edit-button {
@@ -82,10 +115,19 @@ body {
 
 .edit-button:hover {
     background-color: #D4E2D2;
+    transform: translateY(-1px);
 }
 
 .delete-button:hover {
     background-color: #EBD4CE;
+    transform: translateY(-1px);
+}
+
+.edit-button:focus-visible,
+.delete-button:focus-visible,
+.add-button:focus-visible {
+    outline: 3px solid #AA060B;
+    outline-offset: 3px;
 }
 
 .income-value {
@@ -141,4 +183,43 @@ body {
 }
 .add-button:hover {
     background-color: #344D3B;
+}
+
+#form-feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #1F3724
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .dashboard {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    .header_title {
+        font-size: 32px;
+    }
+    .summary-section {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .balance-section, .form-section {
+        padding: 20px
+    }
+
+    .transaction {
+        flex-wrap: wrap;
+    }
+
+    .transaction-actions {
+        flex-wrap: wrap;
+    }
 }

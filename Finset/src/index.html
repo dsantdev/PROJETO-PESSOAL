@@ -14,26 +14,34 @@
         <p class="header_subtitle">Seu dinheiro, seus planos, seu controle.</p>
     </header>
 
+    <!-- Área do dashboard e saldo atual -->
+
     <main class="dashboard">
+
+        <!-- Saldo atual -->
 
         <section class="balance-section">
             <h2>Saldo atual</h2>
-            <p id="balance-value">R$ 2.450,00</p>
+            <p id="balance-value">R$ 0,00</p>
         </section>
+
+        <!-- Resumo de receitas e despesas -->
 
         <section class="summary-section">
 
             <div class="summary-card">
                 <h3>Receitas</h3>
-                <p id="income-total">R$ 3.000,00</p>
+                <p id="income-total">R$ 0,00</p>
             </div>
 
             <div class="summary-card">
                 <h3>Despesas</h3>
-                <p id="expense-total">R$ 550,00</p>
+                <p id="expense-total">R$ 0,00</p>
             </div>
 
         </section>
+
+        <!-- Formulário para cadastrar movimentações -->
 
         <section class="form-section">
 
@@ -72,20 +80,26 @@
                     Adicionar movimentação
                 </button>
 
+                <p id="form-feedback" role="status" aria-live="polite"></p>
+
+
             </form>
 
         </section>
+
+        <!-- Histórico de movimentações cadastradas -->
 
         <section class="transactions-section">
 
             <h2>Últimas movimentações</h2>
 
-            <div id="transactions-list">
-         </section>
+            <div id="transactions-list"></div>
+        </section>
 
     </main>
 
-<script src="javascript/script.js" defer></script>
+    <script src="javascript/script.js" defer></script>
 
 </body>
+
 </html>
