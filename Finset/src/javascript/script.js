@@ -158,12 +158,12 @@ function updateExpensesChart() {
                 data: values,
                 backgroundColor: [
                     "#1F3724",
-                    "#344D3B",
-                    "#8A9A75",
                     "#AA060B",
+                    "#52835f",
                     "#D9A441",
                     "#A6B8A0",
                     "#C78B78",
+                    "#8A9A75",
                     "#B8A58A"
                 ],
                 borderWidth: 2,
