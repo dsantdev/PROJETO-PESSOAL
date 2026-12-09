@@ -383,9 +383,19 @@ function editTransaction(id, transactionItem) {
     amountField.placeholder = "Valor";
 
     //Campo de categoria
-    const categoryField = document.createElement("select");
 
-    const categoryOptions = [
+    let categoryField = null;
+
+    if (transaction.type === "expense") {
+        categoryField = document.createElement("select");
+
+        const emptyOption = document.createElement("option");
+        emptyOption.value = "";
+        emptyOption.textContent = "Selecione uma categoria";
+
+        categoryField.appendChild(emptyOption);
+
+        const categoryOptions = [
         { value: "alimentacao", text: "Alimentação" },
         { value: "transporte", text: "Transporte" },
         { value: "saude", text: "Saúde" },
@@ -407,6 +417,8 @@ function editTransaction(id, transactionItem) {
 
     categoryField.value = transaction.category || "";
 
+    }
+
     // Botão salvar
     const saveButton = document.createElement("button");
     saveButton.type = "submit";
@@ -420,6 +432,11 @@ function editTransaction(id, transactionItem) {
     // Montar formulário
     editForm.appendChild(descriptionField);
     editForm.appendChild(amountField);
+
+     if (categoryField) {
+    editForm.appendChild(categoryField);    
+    }
+
     editForm.appendChild(saveButton);
     editForm.appendChild(cancelButton);
 
@@ -433,17 +450,26 @@ function editTransaction(id, transactionItem) {
         const updatedDescription = descriptionField.value.trim();
         const updatedAmount = Number(amountField.value);
 
+        const updateCategory = categoryField
+            ? categoryField.value
+            : "";
+
         if (
             updatedDescription === "" ||
             !Number.isFinite(updatedAmount) ||
-            updatedAmount <= 0
+            updatedAmount <= 0 ||
+            (transaction.type === "expense" && updatedCategory === "")
         ) {
-            alert("Informe uma descrição e um valor válido.");
+            alert("Informe uma descrição, um valor e uma categoria válidos.");
             return;
         }
 
         transaction.description = updatedDescription;
         transaction.amount = updatedAmount;
+
+        if (transaction.type === "expense") {
+            transaction.category = updateCategory;
+        }
 
         saveTransactions();
         renderTransactions();
