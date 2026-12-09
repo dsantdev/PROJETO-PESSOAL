@@ -12,7 +12,13 @@ const expenseTotal = document.getElementById("expense-total");
 
 const formfeedback = document.getElementById("form-feedback");
 
+const expensesChartCanvas = document.getElementById("expenses-chart");
+const chartEmptyMessage = document.getElementById("chart-empty-message");
+
+
 let transactions = [];
+
+let expensesChart = null;
 
 // Controlar exibição da categoria
 function toggleCategoryField() {
@@ -74,6 +80,8 @@ function updateSummary() {
     currency: "BRL"
     });
 
+    updateExpensesChart();
+
 }
 
 // Traduzir o valor da categoria para exibição
@@ -91,6 +99,143 @@ function getCategoryName(category) {
     };
 
     return categories[category] || "Sem categoria";
+}
+
+//Agrupar despesas por categoria
+
+function getExpensesByCategory() {
+    const expensesByCategory = {};
+
+    transactions.forEach(function(transaction) {
+        if (transaction.type === "expense") {
+            const category = getCategoryName(transaction.category);
+
+            if (!expensesByCategory[category]) {
+                expensesByCategory[category] = 0;
+            }
+
+            expensesByCategory[category] += transaction.amount;
+        }
+    });
+
+    return expensesByCategory;
+}
+
+// Criar e atualizar o gráfico de despesas
+
+function updateExpensesChart() {
+    const expensesByCategory = getExpensesByCategory();
+
+    const categories = Object.keys(expensesByCategory);
+    const values = Object.values(expensesByCategory);
+    const totalExpenses = values.reduce(function(total, value) {
+        return total + value;
+    }, 0);
+
+    // Remover o gráfico anterior, se existir
+    if (expensesChart) {
+        expensesChart.destroy();
+    }
+
+    // Não criar gráfico se ainda não houver despesas
+    if (categories.length === 0) {
+        expensesChart = null;
+        expensesChartCanvas.style.display = "none";
+        chartEmptyMessage.style.display = "block";
+        return;
+    }
+
+    expensesChartCanvas.style.display = "block";
+    chartEmptyMessage.style.display = "none";
+
+    expensesChart = new Chart(expensesChartCanvas, {
+        type: "doughnut",
+
+        data: {
+            labels: categories,
+
+            datasets: [{
+                data: values,
+                backgroundColor: [
+                    "#1F3724",
+                    "#344D3B",
+                    "#8A9A75",
+                    "#AA060B",
+                    "#D9A441",
+                    "#A6B8A0",
+                    "#C78B78",
+                    "#B8A58A"
+                ],
+                borderWidth: 2,
+                borderColor: "#F5F1E9"
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "bottom"
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const value = context.raw;
+                            const percentage = (value / totalExpenses) *100;
+
+                            return context.label + ": " +
+                                value.toLocaleString("pt-BR", {
+                                    style: "currency",
+                                    currency: "BRL"
+                                }) +
+                                " (" + percentage.toFixed(1) + "%)";
+                        }
+                    }
+                }
+            }
+        },
+
+            plugins: [{
+            id: "centerText",
+
+            afterDraw: function(chart) {
+                const { ctx, chartArea } = chart;
+
+                if (!chartArea) {
+                     return;
+                }
+
+                const centerX = (chartArea.left + chartArea.right) / 2;
+                const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+                ctx.save();
+
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                ctx.font = "bold 13px Arial";
+                ctx.fillStyle = "#344D3B";
+                ctx.fillText("Total gasto", centerX, centerY - 12);
+
+                ctx.font = "bold 17px Arial";
+                ctx.fillStyle = "#1F3724";
+
+                ctx.fillText(
+                    totalExpenses.toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    }),
+                    centerX,
+                    centerY + 12
+                );
+
+                ctx.restore();
+            }
+        }]
+    });
 }
 
 // Função para exibir as movimentações
@@ -236,6 +381,31 @@ function editTransaction(id, transactionItem) {
     amountField.step = "0.01";
     amountField.required = true;
     amountField.placeholder = "Valor";
+
+    //Campo de categoria
+    const categoryField = document.createElement("select");
+
+    const categoryOptions = [
+        { value: "alimentacao", text: "Alimentação" },
+        { value: "transporte", text: "Transporte" },
+        { value: "saude", text: "Saúde" },
+        { value: "lazer", text: "Lazer" },
+        { value: "educacao", text: "Educação" },
+        { value: "moradia", text: "Moradia" },
+        { value: "compras", text: "Compras" },
+        { value: "outros", text: "Outros" }
+    ];
+
+    categoryOptions.forEach(function(option) {
+        const categoryOption = document.createElement("option");
+
+        categoryOption.value = option.value;
+        categoryOption.textContent = option.text;
+
+        categoryField.appendChild(categoryOption);
+    });
+
+    categoryField.value = transaction.category || "";
 
     // Botão salvar
     const saveButton = document.createElement("button");

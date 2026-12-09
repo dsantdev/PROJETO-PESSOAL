@@ -210,6 +210,13 @@ body {
     margin: 20px auto 0;
 }
 
+#chart-empty-message {
+    text-align: center;
+    color: #6B786C;
+    font-size: 14px;
+    margin: 0;
+}
+
 /* Responsividade */
 
 @media (max-width: 600px) {
