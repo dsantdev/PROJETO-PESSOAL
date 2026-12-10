@@ -96,7 +96,7 @@ Observação: os dados são armazenados localmente no navegador por meio do Loca
 
 Demonstração:
 
-Link da aplicação publicada: 
+Link da aplicação publicada: https://dsantdev.github.io/PROJETO-PESSOAL/Finset/src/index.html
 
 Desenvolvido por:
 
