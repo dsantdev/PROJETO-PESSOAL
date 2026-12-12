@@ -11,16 +11,19 @@ body {
 }
 .header {
     background-color: #FAF0DF;
-    padding: 20px;
+    padding: 15px;
     text-align: center;
 }
 
 .header_title {
+    font-weight: bolder;
     color: #1F3724;
-    font-size: 40px;
+    font-size: 80px;
+    margin: auto;
 }
 .header_subtitle {
     color: #344D3B;
+    padding: 2px;
 }
 .summary-section {
     display: flex;
