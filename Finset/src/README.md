@@ -50,6 +50,8 @@ Funcionalidades:
 
 - Validação dos campos e mensagens de feedback ao usuário.
 
+- Filtro por mês: permite selecionar um período e visualizar as movimentações, receitas, despesas, saldo e gráfico de gastos correspondentes ao mês escolhido.
+
 
 Organização do projeto:
 
