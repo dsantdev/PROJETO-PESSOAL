@@ -60,6 +60,8 @@
 
         <!-- Formulário para cadastrar movimentações -->
 
+        <div class="content-grid">
+
         <section class="form-section">
 
             <h2>Nova movimentação</h2>
@@ -122,12 +124,15 @@
         <!-- Histórico de movimentações cadastradas -->
 
         <section class="transactions-section">
-
             <h2>Últimas movimentações</h2>
-
+            <div class="filter-group">
+                <label for="month-filter">Filtrar por mês:</label>
+                <input type="month" id="month-filter">
+            </div>
             <div id="transactions-list"></div>
         </section>
 
+    </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

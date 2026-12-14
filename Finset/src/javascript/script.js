@@ -5,6 +5,7 @@ const typeInput = document.getElementById("type");
 const categoryInput = document.getElementById("category");
 const categoryGroup = categoryInput.parentElement;
 const transactionsList = document.getElementById("transactions-list");
+const monthFilter = document.getElementById("month-filter");
 
 const balanceValue = document.getElementById("balance-value");
 const incomeTotal = document.getElementById("income-total");
@@ -37,24 +38,67 @@ function saveTransactions() {
     localStorage.setItem("transactions", JSON.stringify(transactions));
 }
 
+// Gerar data atual no formato AAAA-MM-DD
+
+function getCurrentDate() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
 // Carregar movimentações salvas
 function loadTransactions() {
     const savedTransactions = localStorage.getItem("transactions");
 
     if (savedTransactions) {
-        transactions = JSON.parse(savedTransactions);
-    }
+    transactions = JSON.parse(savedTransactions);
+
+    transactions.forEach(function(transaction) {
+        if (!transaction.date) {
+            const oldDate = new Date(transaction.id);
+
+            transaction.date = [
+                oldDate.getFullYear(),
+                String(oldDate.getMonth() + 1).padStart(2, "0"),
+                String(oldDate.getDate()).padStart(2, "0")
+            ].join("-");
+        }
+    });
+
+    saveTransactions();
+}
 
     renderTransactions();
     updateSummary();
 }
 
+// Filtrar movimentações pelo mês selecionado
+
+function getFilteredTransactions() {
+    const selectedMonth = monthFilter.value;
+
+    if (selectedMonth === "") {
+        return transactions;
+    }
+
+    return transactions.filter(function(transaction) {
+        return transaction.date.startsWith(selectedMonth);
+    });
+}
+
+
 function updateSummary() {
+
+    const filteredTransactions = getFilteredTransactions();
 
     let income = 0;
     let expense = 0;
 
-    transactions.forEach(function(transaction) {
+    filteredTransactions.forEach(function(transaction) {
 
         if (transaction.type === "income") {
             income += transaction.amount;
@@ -106,7 +150,7 @@ function getCategoryName(category) {
 function getExpensesByCategory() {
     const expensesByCategory = {};
 
-    transactions.forEach(function(transaction) {
+    getFilteredTransactions().forEach(function(transaction) {
         if (transaction.type === "expense") {
             const category = getCategoryName(transaction.category);
 
@@ -174,6 +218,7 @@ function updateExpensesChart() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            devicePixelRatio: Math.max(window.devicePixelRatio || 1, 2),
 
             plugins: {
                 legend: {
@@ -244,7 +289,7 @@ function renderTransactions() {
 
     transactionsList.innerHTML = "";
 
-    transactions.forEach(function(transaction) {
+    getFilteredTransactions().forEach(function(transaction) {
 
         const transactionItem = document.createElement("div");
         transactionItem.classList.add("transaction");
@@ -528,7 +573,8 @@ function addTransaction(event) {
         description: description,
         amount: amount,
         type: type,
-        category: category
+        category: category,
+        date: getCurrentDate()
     };
 
     transactions.push(newTransaction);
@@ -545,6 +591,15 @@ function addTransaction(event) {
 //Evento do formulário
 
 transactionForm.addEventListener("submit", addTransaction);
+
+// Atualizar informações ao selecionar outro mês
+
+monthFilter.addEventListener("change", function() {
+    renderTransactions();
+    updateSummary();
+});
+
+monthFilter.value = getCurrentDate().slice(0, 7);
 
 loadTransactions();
 toggleCategoryField();
